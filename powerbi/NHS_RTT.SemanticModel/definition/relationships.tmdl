@@ -1,0 +1,15 @@
+relationship fact_rtt_month_to_dim_date
+	fromColumn: fact_rtt.month
+	toColumn: dim_date.Date
+
+relationship fact_rtt_provider_to_dim_provider
+	fromColumn: fact_rtt.provider_code
+	toColumn: dim_provider.provider_code
+
+relationship fact_rtt_specialty_to_dim_specialty
+	fromColumn: fact_rtt.specialty_code
+	toColumn: dim_specialty.specialty_code
+
+relationship fact_rtt_band_to_dim_band
+	fromColumn: fact_rtt.band
+	toColumn: dim_band.band

@@ -19,3 +19,11 @@ Downloaded 2026-12-12 (see `data/raw/manifest.csv`). Where NHS England published
 
 ## Output (`data/clean/`, not committed)
 `fact_rtt.csv` (168,120 rows), `dim_provider.csv` (154), `dim_specialty.csv` (23), `dim_band.csv` (3).
+
+## Semantic model (`powerbi/NHS_RTT.SemanticModel`)
+TMDL text files, built by `scripts/03_build_tmdl.py` and statically checked by `scripts/04_check_model.py`.
+- Star schema: `fact_rtt` joined to `dim_date`, `dim_provider`, `dim_specialty`, `dim_band` (one-to-many, single direction).
+- Data comes from CSV via the `DataFolder` parameter in `expressions.tmdl`. Set it to your local `data/clean/` path (with trailing slash) before opening, or repoint to a Lakehouse later.
+- 19 DAX measures in the hidden `_Measures` table, grouped by display folder.
+- **Not yet opened in Power BI.** The static checker proves names and references are consistent; it does not prove the model loads. First load is the real test.
+- No `.pbip` file or report yet: that comes with Phase 5 so the project opens as a whole.

@@ -1,0 +1,43 @@
+table fact_rtt
+
+	column month
+		dataType: dateTime
+		isHidden
+		formatString: dd mmm yyyy
+		summarizeBy: none
+		sourceColumn: month
+
+	column provider_code
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: provider_code
+
+	column specialty_code
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: specialty_code
+
+	column band
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: band
+
+	column pathways
+		dataType: int64
+		isHidden
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: pathways
+
+	partition fact_rtt = m
+		mode: import
+		source =
+			let
+				Source = Csv.Document(File.Contents(DataFolder & "fact_rtt.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				Typed = Table.TransformColumnTypes(Promoted, {{"month", type date}, {"provider_code", type text}, {"specialty_code", type text}, {"band", type text}, {"pathways", Int64.Type}}, "en-US")
+			in
+				Typed
