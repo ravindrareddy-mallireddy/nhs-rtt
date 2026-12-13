@@ -7,8 +7,8 @@ Power BI portfolio project 1.
 **Data:** NHS England Referral to Treatment (RTT) waiting times, monthly, provider and provider-specialty level. Source: https://www.england.nhs.uk/statistics/
 
 ## Layout
-- `data/raw/` downloaded monthly files (not committed)
-- `data/clean/` cleaned fact and dimension CSVs (not committed)
+- `data/raw/` downloaded monthly RTT zips, 24 months (public NHS England data, about 82 MB)
+- `data/clean/` cleaned fact and dimension CSVs
 - `scripts/` download and cleaning scripts
 - `powerbi/` report file and exports
 - `docs/` one-page write-up

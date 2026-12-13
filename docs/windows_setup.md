@@ -7,11 +7,9 @@ Power BI Desktop is free and runs only on Windows. A free Power BI licence is en
 git clone https://github.com/<your-account>/nhs-rtt.git
 cd nhs-rtt
 ```
-The cleaned data is not in git. Either:
-- **Copy it across:** zip `data/clean/` on the Mac (about 6 MB) and unzip it into `nhs-rtt\data\clean\` on the laptop. This is the simplest.
-- **Or rebuild it:** install Python 3, then run `python scripts\01_download.py` followed by `python scripts\02_clean.py` (about 90 MB of downloads).
+The cleaned data is in the repo at `data\clean\`: `fact_rtt.csv`, `dim_provider.csv`, `dim_specialty.csv`, `dim_band.csv`. The raw monthly zips are in `data\raw\`. No copying needed.
 
-You should end up with `fact_rtt.csv`, `dim_provider.csv`, `dim_specialty.csv`, `dim_band.csv` in `data\clean\`.
+If you ever need to rebuild the clean files, install Python 3 and run `python scripts\02_clean.py`.
 
 ## 2. Load the data
 1. Open Power BI Desktop. **Home → Get data → Text/CSV**.

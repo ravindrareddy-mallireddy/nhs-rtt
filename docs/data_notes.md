@@ -17,7 +17,7 @@ Downloaded 2026-12-12 (see `data/raw/manifest.csv`). Where NHS England published
 - Comparison against NHS England's published headline totals (do this before the write-up).
 - NUH (RX1) is absent from Sep-Oct 2026, so the benchmark is England (NHS providers), not NUH.
 
-## Output (`data/clean/`, not committed)
+## Output (`data/clean/`, committed)
 `fact_rtt.csv` (168,120 rows), `dim_provider.csv` (154), `dim_specialty.csv` (23), `dim_band.csv` (3).
 
 ## Semantic model (`powerbi/NHS_RTT.SemanticModel`)
