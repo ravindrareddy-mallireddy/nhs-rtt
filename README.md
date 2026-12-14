@@ -1,6 +1,6 @@
 # NHS waiting times (RTT): Sherwood Forest Hospitals vs England
 
-**Live interactive version:** https://data-projects-showcase.vercel.app/nhs (explore the NHS waiting times data in the browser).
+**Live interactive version:** https://data-projects-showcase.vercel.app/nhs (explore the NHS waiting times data in the browser). The code for it is in `site/`: plain HTML, CSS and JavaScript with SVG charts, no build step. Open `site/index.html` through any static server, for example `python3 -m http.server` inside that folder.
 
 Power BI portfolio project 1.
 
