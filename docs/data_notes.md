@@ -14,7 +14,7 @@ Downloaded 2026-12-12 (see `data/raw/manifest.csv`). Where NHS England published
 - Specialty rows sum to each provider's C_999 total in all 3,567 provider-months (0 mismatches).
 
 ## Not yet done
-- Comparison against NHS England's published headline totals (do this before the write-up).
+- Comparison against NHS England's published headline totals: done, see `published_comparison.md`. Shares match within 1 point; raw England counts do not (published figures include estimates for 7 non-reporting trusts and this model excludes independent providers).
 - NUH (RX1) is absent from Sep-Oct 2026, so the benchmark is England (NHS providers), not NUH.
 
 ## Output (`data/clean/`, committed)
