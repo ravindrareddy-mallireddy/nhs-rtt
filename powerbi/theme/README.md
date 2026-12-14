@@ -5,6 +5,6 @@
 
 Import in Power BI (Desktop or Web): View/Design tab > Themes > Browse for themes (Web: Import theme) > pick this file.
 
-After importing, two things still need doing by hand because themes cannot set them:
+Two things a theme cannot set, which I did by hand on the report:
 1. Colour the "52+ weeks" bar red (Format > Bars > Colors > Show all > 52+ weeks).
 2. Sort the Specialty bars from worst to best.

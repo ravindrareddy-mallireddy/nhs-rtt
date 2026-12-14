@@ -4,7 +4,7 @@ Power BI Desktop is free and runs only on Windows. A free Power BI licence is en
 
 ## 1. Get the project onto the Windows laptop
 ```powershell
-git clone https://github.com/<your-account>/nhs-rtt.git
+git clone https://github.com/ravindrareddy-mallireddy/nhs-rtt.git
 cd nhs-rtt
 ```
 The cleaned data is in the repo at `data\clean\`: `fact_rtt.csv`, `dim_provider.csv`, `dim_specialty.csv`, `dim_band.csv`. The raw monthly zips are in `data\raw\`. No copying needed.
@@ -53,7 +53,7 @@ Paste each measure from `docs/dax_measures.md`, in order. Put them in a table of
 ## 6. Check the numbers
 Make a table visual with `dim_date[Month Label]` plus `Total Waiting`, `Waiting Over 52w`, `Share Over 52w`, and filter `dim_provider[provider_name]` to Sherwood Forest. Compare with `docs/expected_values.md`. Do the same with no provider filter for England.
 
-Expected, as a quick check: Sherwood Forest, Oct 2026 = **32,724** waiting, **522** over 52 weeks (**1.6%**). If these don't match, stop and tell me what you see before building pages.
+Expected, as a quick check: Sherwood Forest, Oct 2026 = **32,724** waiting, **522** over 52 weeks (**1.6%**). If these don't match, stop and fix the model before building pages.
 
 ## 7. Report pages (suggested)
 1. **Backlog:** cards for `Total Waiting Latest`, `Share Over 52w Latest`, `Total Waiting YoY %`; stacked bar of waiting by `dim_band[band]`.
@@ -65,11 +65,11 @@ Set a page-level filter on `dim_provider[provider_name]` to Sherwood Forest so t
 ## 8. Save and share
 - Save as `powerbi\NHS_RTT.pbix` and commit it only if it is small and has no private data (this data is public).
 - Export to PDF (**File → Export → PDF**) and take screenshots for the README.
-- Publishing online needs a Pro licence, which your college may be able to assign.
+- Publishing online needs a Pro licence, which my college may be able to assign.
 
 ## Optional: AI validation with the Modeling MCP
-Not needed to finish the project. If you want it, Microsoft's local server runs on Windows only. The package wrapper is configured in your MCP client as:
+Not needed to finish the project. Optional: Microsoft's local server runs on Windows only. The package wrapper is configured in an MCP client as:
 ```json
 { "mcpServers": { "powerbi-authoring-local": { "type": "local", "command": "npx", "args": ["-y", "@microsoft/powerbi-modeling-mcp", "--start"] } } }
 ```
-It needs Node.js 18+, and you must accept Microsoft's licence terms yourself (the README explains how). It edits the model only, not report visuals.
+It needs Node.js 18+, and the Microsoft licence terms must be accepted by me (the README explains how). It edits the model only, not report visuals.

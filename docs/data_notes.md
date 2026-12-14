@@ -13,7 +13,7 @@ Downloaded 2026-12-12 (see `data/raw/manifest.csv`). Where NHS England published
 ## Checks passed
 - Specialty rows sum to each provider's C_999 total in all 3,567 provider-months (0 mismatches).
 
-## Not yet done
+## Published-totals comparison and benchmark
 - Comparison against NHS England's published headline totals: done, see `published_comparison.md`. Shares match within 1 point; raw England counts do not (published figures include estimates for 7 non-reporting trusts and this model excludes independent providers).
 - NUH (RX1) is absent from Sep-Oct 2026, so the benchmark is England (NHS providers), not NUH.
 
@@ -25,5 +25,5 @@ TMDL text files, built by `scripts/03_build_tmdl.py` and statically checked by `
 - Star schema: `fact_rtt` joined to `dim_date`, `dim_provider`, `dim_specialty`, `dim_band` (one-to-many, single direction).
 - Data comes from CSV via the `DataFolder` parameter in `expressions.tmdl`. Set it to your local `data/clean/` path (with trailing slash) before opening, or repoint to a Lakehouse later.
 - 19 DAX measures in the hidden `_Measures` table, grouped by display folder.
-- **Not yet opened in Power BI.** The static checker proves names and references are consistent; it does not prove the model loads. First load is the real test.
-- No `.pbip` file or report yet: that comes with Phase 5 so the project opens as a whole.
+- `scripts/04_check_model.py` statically checks names and references. The real test was loading the model in Power BI Web and comparing the measures with `expected_values.md`: Sherwood Forest and England match for Nov 2024, Oct 2025 and Oct 2026.
+- The report itself was built in Power BI Web (no `.pbix` in the repo). The semantic model is in `powerbi/`, the look is in `powerbi/theme/`, and `screenshots/` shows the finished pages.

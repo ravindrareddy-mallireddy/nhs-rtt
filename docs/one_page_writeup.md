@@ -27,7 +27,11 @@ My England total for October 2026 is 6.59 million waiting. NHS England publishes
 
 The England **shares** do line up: 1.69% over 52 weeks in my model against about 1.6% published, and 64.9% within 18 weeks against 65.8%. So the report compares each trust with England as a share of its list, never as a count. Sherwood Forest's own figures are unaffected.
 
-Full comparison: `docs/published_comparison.md`.
+Full comparison: `docs/published_comparison.md`. How I built it: `docs/plan.md`.
+
+![Backlog](screenshots/01_backlog.jpg)
+![Trend](screenshots/02_trend.jpg)
+![Specialty](screenshots/03_specialty.jpg)
 
 ## Tools and skills shown
 
@@ -37,4 +41,4 @@ Python (pandas) for cleaning, star-schema modelling, DAX (year-on-year, shares, 
 
 - One trust and 24 months. Independent-sector providers are excluded.
 - Waiting list size is a count of pathways, not unique patients.
-- The report lives in Power BI Web on a free licence, so it can't be published publicly. Screenshots are in the repo.
+- The report lives in Power BI Web on a free licence, so it can't be published publicly. Screenshots are in `docs/screenshots/`.
