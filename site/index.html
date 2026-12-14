@@ -9,16 +9,15 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="top"><div class="wrap top-in"><a class="brand" href="https://data-projects-showcase.vercel.app/">Ravindra Reddy Mallireddy</a><nav aria-label="Pages"><a href="https://data-projects-showcase.vercel.app/">Home</a><a href="https://data-projects-showcase.vercel.app/nhs" aria-current="page">NHS waiting times</a><a href="https://data-projects-showcase.vercel.app/heating">Home heating</a></nav></div></header>
+<header class="top"><div class="wrap top-in"><span class="brand">Ravindra Reddy Mallireddy</span></div></header>
 <main id="main">
 <section class="project wrap first" id="nhs" aria-labelledby="nhs-h">
   <div class="p-head">
-    <span class="tag">Project 1</span>
     <h2 id="nhs-h">NHS waiting times: Sherwood Forest Hospitals vs England</h2>
     <p class="lede">The question: how long are patients waiting at Sherwood Forest Hospitals NHS Foundation Trust, and how does that compare with England? The data is NHS England's monthly referral-to-treatment (RTT) files, November 2024 to October 2026. Pick any trust to compare it with England.</p>
   </div>
 
-  <div class="filters" role="group" aria-label="Project 1 filters">
+  <div class="filters" role="group" aria-label="Filters">
     <label class="field">Trust
       <input id="trust-input" list="trust-list" autocomplete="off" spellcheck="false" aria-describedby="trust-hint">
       <datalist id="trust-list"></datalist>
@@ -60,11 +59,10 @@
       <button class="shot" data-src="assets/03_specialty.jpg" data-alt="Specialty page of the NHS waiting times report"><img src="assets/03_specialty.jpg" alt="Specialty page of the NHS waiting times report" loading="lazy"><span>Specialty</span></button>
     </div>
   </div>
-<p class="next"><a href="https://data-projects-showcase.vercel.app/heating">Next: home heating in the NG postcodes &rarr;</a></p>
 </section>
 </main>
 <footer class="foot"><div class="wrap">
-  <p>Built by Ravindra Reddy Mallireddy. Data: NHS England RTT statistics, the MHCLG Energy Performance of Buildings register, Ofgem, postcodes.io. Only aggregated figures appear on this page; no addresses or individual certificates.</p>
+  <p>Built by Ravindra Reddy Mallireddy. Data: NHS England RTT statistics. Only aggregated figures appear on this page; no patient-level data.</p>
 </div></footer>
 
 <div class="tooltip" id="tip" role="status" hidden></div>

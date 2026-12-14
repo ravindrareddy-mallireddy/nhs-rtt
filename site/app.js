@@ -1,5 +1,5 @@
 (() => {
-  const D = window.DATA, N = D.nhs || { months: [], trusts: {}, england: {} }, E = D.epc || {};
+  const D = window.DATA, N = D.nhs;
   const BLUE = "#005eb8", ORANGE = "#c2540a", LIGHT = "#b9cde6";
   const NS = "http://www.w3.org/2000/svg";
   const $ = (s) => document.querySelector(s);
@@ -49,16 +49,8 @@
     node.addEventListener("blur", hideTip);
   }
 
-  /* ---------- hero numbers ---------- */
   const last = N.months.length - 1;
-  const rk5 = N.trusts[N.home];
-  if ($("#h-nhs-1")) {
-    $("#h-nhs-1").textContent = fmt(rk5.tot[last]);
-    $("#h-nhs-2").textContent = pct(rk5.o52[last] / rk5.tot[last]);
-    $("#h-epc-1").textContent = pct(E.NG.below / E.NG.n);
-    $("#h-epc-2").textContent = pct(E.NG.reach / E.NG.below);
-  }
-  const hasN = !!$("#nhs-tiles"), hasE = !!$("#epc-tiles");
+  const hasN = !!$("#nhs-tiles");
 
   /* ================= PROJECT 1 ================= */
   const engShare = (key) => N.months.map((_, i) => N.england[key][i] / N.england.tot[i]);
@@ -207,96 +199,13 @@
     })), max);
   }
 
-  /* ================= PROJECT 2 ================= */
-  const AGE_ORDER = ["Before 1900", "1900-1929", "1930-1949", "1950-1966", "1967-1975", "1976-1982", "1983-1990", "1991-1995", "1996-2002", "2003-2006", "2007 onwards", "Unknown"];
-  const BANDS = "ABCDEFG".split("");
-  const districts = Object.keys(E).filter((k) => k !== "NG").sort((a, b) => (+a.slice(2)) - (+b.slice(2)));
-  const sel = $("#district-select") || h("select");
-  [["NG", "All NG postcodes (29 districts)"], ...districts.map((d) => [d, d + " (" + E[d].las.split("; ").join(", ") + ")"])].forEach(([v, t]) => { const o = h("option", {}, t); o.value = v; sel.appendChild(o); });
-  const ES = { d: "NG" };
-  sel.addEventListener("change", () => { ES.d = sel.value; renderEpc(); });
-
-  const shares = districts.map((d) => E[d].below / E[d].n);
-  const sLo = Math.min(...shares), sHi = Math.max(...shares);
-  if (hasE) { $(".ramp span:first-child").textContent = pct(sLo, 0); $(".ramp span:last-child").textContent = pct(sHi, 0); }
-  const mix = (a, b, t) => a.map((c, i) => Math.round(c + (b[i] - c) * t));
-  const ramp = (t) => "rgb(" + mix([219, 231, 245], [0, 58, 120], t).join(",") + ")";
-
-  function drawMap() {
-    const host = $("#map"); host.replaceChildren();
-    const W = Math.max(300, host.clientWidth), H = Math.round(W * 0.82), P = 34;
-    const lats = districts.map((d) => E[d].lat), lons = districts.map((d) => E[d].lon);
-    const la0 = Math.min(...lats), la1 = Math.max(...lats), lo0 = Math.min(...lons), lo1 = Math.max(...lons);
-    const k = Math.cos(((la0 + la1) / 2) * Math.PI / 180); // keep the shape true at this latitude
-    const sx = (W - 2 * P) / ((lo1 - lo0) * k), sy = (H - 2 * P) / (la1 - la0), sc = Math.min(sx, sy);
-    const ox = (W - (lo1 - lo0) * k * sc) / 2, oy = (H - (la1 - la0) * sc) / 2;
-    const X = (lo) => ox + (lo - lo0) * k * sc, Y = (la) => H - oy - (la - la0) * sc;
-    const maxN = Math.max(...districts.map((d) => E[d].n));
-    const s = svg("svg", { viewBox: `0 0 ${W} ${H}`, role: "group", "aria-label": "District map" }, host);
-    [...districts].sort((a, b) => E[b].n - E[a].n).forEach((d) => {
-      const e = E[d], r = 7 + 17 * Math.sqrt(e.n / maxN), sh = e.below / e.n;
-      const c = svg("circle", { cx: X(e.lon), cy: Y(e.lat), r, fill: ramp((sh - sLo) / (sHi - sLo || 1)), "fill-opacity": 0.92, tabindex: 0, role: "button", "aria-label": d + ", " + pct(sh) + " below band C", class: d === ES.d ? "sel" : "" }, s);
-      const go = () => { ES.d = d; sel.value = d; renderEpc(); };
-      c.addEventListener("click", go);
-      c.addEventListener("keydown", (ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); go(); } });
-      attachTip(c, (ev) => showTip(ev, d + " · " + e.las.split("; ").join(", "), [["Homes", fmt(e.n)], ["Below band C", pct(sh)], ["Est. yearly cost", e.cost ? "£" + fmt(e.cost) : "n/a"]]));
-    });
-    // labels for the biggest districts only, to avoid clutter
-    [...districts].sort((a, b) => E[b].n - E[a].n).slice(0, 8).forEach((d) => {
-      const t = svg("text", { x: X(E[d].lon), y: Y(E[d].lat) + 4, "text-anchor": "middle", style: "font-size:10px;font-weight:600;fill:#fff;pointer-events:none" }, s);
-      const sh = (E[d].below / E[d].n - sLo) / (sHi - sLo || 1);
-      t.style.fill = sh > 0.45 ? "#fff" : "#16202b"; t.textContent = d;
-    });
-  }
-
-  function renderEpc() {
-    const e = E[ES.d], ng = E.NG;
-    const tiles = $("#epc-tiles"); tiles.replaceChildren();
-    [
-      ["Homes with an EPC", fmt(e.n), ES.d === "NG" ? "29 districts" : e.las.split("; ").join(", ")],
-      ["Below band C", pct(e.below / e.n), fmt(e.below) + " homes" + (ES.d === "NG" ? "" : "; NG " + pct(ng.below / ng.n))],
-      ["Est. yearly energy cost", e.cost ? "£" + fmt(e.cost) : "n/a", "per home, Oct-Dec 2026 cap" + (ES.d === "NG" ? "" : "; NG £" + fmt(ng.cost))],
-      ["Below-C homes that could reach C", pct(e.reach / e.below), "by the certificate's own estimate"],
-    ].forEach(([k, v, d]) => { const x = h("div", { class: "tile" }); x.append(h("div", { class: "k" }, k), h("div", { class: "v" }, v), h("div", { class: "d" }, d)); tiles.appendChild(x); });
-    drawMap(); bandChart(e); ageChart(e, ng); heatChart(e);
-  }
-
-  function bandChart(e) {
-    const host = $("#band-chart"); host.replaceChildren();
-    $("#band-sub").textContent = "Homes in each band (A best, G worst), " + (ES.d === "NG" ? "all NG" : ES.d);
-    const W = Math.max(280, host.clientWidth), H = 190, L = 8, R = 8, T = 18, B = 24;
-    const max = Math.max(...e.bands), bw = (W - L - R) / 7;
-    const s = svg("svg", { viewBox: `0 0 ${W} ${H}`, role: "presentation" }, host);
-    BANDS.forEach((b, i) => {
-      const v = e.bands[i], bh = (v / max) * (H - T - B), x = L + i * bw + bw * 0.2, w = bw * 0.6, y = H - B - bh;
-      const r = svg("path", { d: `M${x} ${H - B}V${y + 4}Q${x} ${y} ${x + 4} ${y}H${x + w - 4}Q${x + w} ${y} ${x + w} ${y + 4}V${H - B}Z`, fill: i < 3 ? LIGHT : BLUE, tabindex: 0, "aria-label": `Band ${b}: ${fmt(v)} homes` }, s);
-      attachTip(r, (ev) => showTip(ev, "Band " + b, [["Homes", fmt(v)], ["Share", pct(v / e.n)]]));
-      const t = svg("text", { x: x + w / 2, y: H - 8, "text-anchor": "middle", class: "lbl" }, s); t.textContent = b;
-      const lbl = svg("text", { x: x + w / 2, y: y - 5, "text-anchor": "middle", class: "lbl" }, s); lbl.textContent = pct(v / e.n, 0);
-    });
-  }
-
-  function ageChart(e, ng) {
-    const rows = AGE_ORDER.filter((a) => e.age[a] && e.age[a][0] >= 30).map((a) => {
-      const [n, b] = e.age[a], g = ng.age[a];
-      return { name: a, value: b / n, mark: g[1] / g[0], label: pct(b / n, 0), tip: [a, [["Homes", fmt(n)], ["Below band C", pct(b / n)], ["NG average for this age", pct(g[1] / g[0])]]] };
-    });
-    hbar($("#age-chart"), rows, 1);
-  }
-
-  function heatChart(e) {
-    $("#heat-sub").textContent = "Share of homes by main heating system, " + (ES.d === "NG" ? "all NG" : ES.d);
-    const rows = Object.entries(e.heat).slice(0, 8).map(([k, v]) => ({ name: k, value: v / e.n, label: pct(v / e.n, 1), tip: [k, [["Homes", fmt(v)], ["Share", pct(v / e.n, 2)]]] }));
-    hbar($("#heat-chart"), rows, rows[0].value);
-  }
-
   /* ---------- screenshots lightbox ---------- */
   const lb = $("#lightbox") || h("dialog"), lbi = lb.querySelector("img") || h("img");
   document.querySelectorAll(".shot").forEach((b) => b.addEventListener("click", () => { lbi.src = b.dataset.src; lbi.alt = b.dataset.alt; lb.showModal(); }));
   lb.addEventListener("click", (ev) => { if (ev.target === lb || ev.target.classList.contains("close")) lb.close(); });
 
   /* ---------- go ---------- */
-  const all = () => { if (hasN) renderNhs(); if (hasE) renderEpc(); };
+  const all = () => { renderNhs(); };
   all();
   let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(all, 150); });
 })();
