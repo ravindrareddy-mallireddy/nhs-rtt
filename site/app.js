@@ -52,7 +52,7 @@
   const last = N.months.length - 1;
   const hasN = !!$("#nhs-tiles");
 
-  /* ================= PROJECT 1 ================= */
+  /* ---------- trust picker and measure ---------- */
   const engShare = (key) => N.months.map((_, i) => N.england[key][i] / N.england.tot[i]);
   const S = { code: N.home, metric: "o52" };
   const names = {};
@@ -73,7 +73,7 @@
 
   const METRIC = {
     o52: { title: "Share of waiting list over 52 weeks", fmt: (v) => pct(v, 2), share: true },
-    w18: { title: "Share seen within 18 weeks", fmt: (v) => pct(v, 1), share: true },
+    w18: { title: "Share waiting under 18 weeks", fmt: (v) => pct(v, 1), share: true },
     tot: { title: "People on the waiting list", fmt: fmt, share: false },
   };
 
@@ -86,8 +86,8 @@
     [
       ["People waiting, " + monthLabel(N.months[last], true), fmt(tr), "12 months earlier: " + fmt(t.tot[last - 12])],
       ["Over 52 weeks", pct(o / tr, 2), fmt(o) + " people; England " + pct(eo, 2)],
-      ["Seen within 18 weeks", pct(w / tr), "England " + pct(ew) + " (target 92%)"],
-      ["Gap to England, over 52 weeks", (gap >= 0 ? "+" : "") + (gap * 100).toFixed(2) + " pts", gap > 0 ? "Worse than England" : "Better than England"],
+      ["Waiting under 18 weeks", pct(w / tr), "England " + pct(ew) + " (standard: 92%)"],
+      ["Gap to England, over 52 weeks", (gap >= 0 ? "+" : "") + (gap * 100).toFixed(2) + " pts", gap > 0 ? "Worse than England" : gap < 0 ? "Better than England" : "Same as England"],
     ].forEach(([k, v, d]) => {
       const x = h("div", { class: "tile" });
       x.appendChild(h("div", { class: "k" }, k)); x.appendChild(h("div", { class: "v" }, v)); x.appendChild(h("div", { class: "d" }, d));
@@ -112,12 +112,11 @@
     return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 4 ? 4 : f <= 8 ? 8 : 10) * p;
   }
 
-  function lineChart(host, series, f, zero) {
+  function lineChart(host, series, f, counts) {
     host.replaceChildren();
     const W = Math.max(320, host.clientWidth), H = 300, L = 54, R = 14, T = 12, B = 30;
     const all = series.flatMap((s) => s.vals.filter((v) => v != null));
-    let lo = zero ? 0 : Math.min(...all), hi = Math.max(...all);
-    if (!zero) lo = 0; // honest baseline: shares start at zero
+    const lo = 0, hi = Math.max(...all); // every chart starts at zero
     const top = nice(hi * 1.08);
     const x = (i) => L + (i * (W - L - R)) / (N.months.length - 1);
     const y = (v) => T + (1 - (v - lo) / (top - lo)) * (H - T - B);
@@ -127,10 +126,11 @@
       const v = lo + ((top - lo) * k) / 4;
       svg("line", { x1: L, x2: W - R, y1: y(v), y2: y(v) }, g);
       const lab = svg("text", { x: L - 8, y: y(v) + 4, "text-anchor": "end" }, ax);
-      lab.textContent = zero ? (v >= 1000 ? Math.round(v / 1000) + "k" : v) : (v * 100).toFixed(v * 100 < 10 ? 1 : 0) + "%";
+      lab.textContent = counts ? (v >= 1000 ? Math.round(v / 1000) + "k" : v) : (v * 100).toFixed(v * 100 < 10 ? 1 : 0) + "%";
     }
     N.months.forEach((m, i) => {
-      if (i % 3 !== (last % 3)) return;
+      const step = W < 560 ? 6 : 3; // fewer month labels on narrow screens so they do not overlap
+      if ((last - i) % step !== 0) return;
       const t = svg("text", { x: x(i), y: H - 8, "text-anchor": "middle" }, ax);
       t.textContent = monthLabel(m);
     });

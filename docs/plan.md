@@ -14,6 +14,7 @@ Portfolio project 1 of 3. Goal: a Power BI report on NHS waiting times for my lo
 | 6. Report | Three pages (Backlog, Trend, Specialty) with a custom theme and trust and month dropdowns. | `powerbi/theme/`, `docs/screenshots/` |
 | 7. Validate | Compared my England figures with NHS England's published October 2026 totals. | `docs/published_comparison.md` |
 | 8. Write-up | One page summary of findings and limits. | `docs/one_page_writeup.md` |
+| 9. Web page | Interactive version of the report for people without Power BI, built from the same clean data. | `scripts/06_build_site_data.py`, `site/` |
 
 ## Decisions and why
 

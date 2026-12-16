@@ -8,6 +8,7 @@ Downloaded 2026-12-12 (see `data/raw/manifest.csv`). Where NHS England published
 - Kept NHS providers only: 3-character org codes starting with `R`. Independent-sector providers (e.g. NT30A) are dropped so the England comparison is like-for-like.
 - Summed across commissioners; fact grain is month x provider x specialty x band.
 - The `C_999 Total` specialty row is excluded from the fact and used only to verify totals.
+- Trust names are title-cased from the upper-case source, keeping "NHS" and small words such as "and" and "of" lower case.
 - Bands: 0-18, 18-52, 52+ weeks. The weekly columns sum exactly to `Total All` on every row, and the unknown-clock-start column is empty in this extract.
 
 ## Checks passed
@@ -16,6 +17,7 @@ Downloaded 2026-12-12 (see `data/raw/manifest.csv`). Where NHS England published
 ## Published-totals comparison and benchmark
 - Comparison against NHS England's published headline totals: done, see `published_comparison.md`. Shares match within 1 point; raw England counts do not (published figures include estimates for 7 non-reporting trusts and this model excludes independent providers).
 - NUH (RX1) is absent from Sep-Oct 2026, so the benchmark is England (NHS providers), not NUH.
+- Some trust codes stop part-way through the 24 months, for example North Bristol (RVJ) after June 2026 and Sheffield Teaching Hospitals (RHQ) after June 2025. Some did not submit; others may have merged, which I have not checked trust by trust. This is another reason the England comparison uses shares, not counts.
 
 ## Output (`data/clean/`, committed)
 `fact_rtt.csv` (168,120 rows), `dim_provider.csv` (154), `dim_specialty.csv` (23), `dim_band.csv` (3).

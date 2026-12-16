@@ -13,7 +13,7 @@
 | Share waiting over 52 weeks | 1.6% (522 patients) | 1.7% |
 | Gap | -0.1 points (slightly better) | |
 
-- The trust's share of long waiters fell from about 2.1% in November 2024 to a low near 0.9% in late 2025, then rose back to 1.6%.
+- The trust's share of long waiters fell from about 2.1% in November 2024 to a low of 0.8% in November 2025, then rose back to 1.6%.
 - England followed a similar shape, falling from about 3.1% to 1.4% in March 2026, then edging up to 1.7%.
 - Gynaecology (93), general surgery (92) and oral surgery (75) have the most patients waiting over 52 weeks, followed by ear, nose and throat (60) and trauma and orthopaedics (50).
 
@@ -27,7 +27,7 @@ My England total for October 2026 is 6.59 million waiting. NHS England publishes
 
 The England **shares** do line up: 1.69% over 52 weeks in my model against about 1.6% published, and 64.9% within 18 weeks against 65.8%. So the report compares each trust with England as a share of its list, never as a count. Sherwood Forest's own figures are unaffected.
 
-Full comparison: `docs/published_comparison.md`. How I built it: `docs/plan.md`.
+Full comparison: [published_comparison.md](published_comparison.md). How I built it: [plan.md](plan.md).
 
 ![Backlog](screenshots/01_backlog.jpg)
 ![Trend](screenshots/02_trend.jpg)
@@ -35,10 +35,10 @@ Full comparison: `docs/published_comparison.md`. How I built it: `docs/plan.md`.
 
 ## Tools and skills shown
 
-Python (pandas) for cleaning, star-schema modelling, DAX (year-on-year, shares, England benchmark), Power BI report design with a custom theme, and checking my numbers against the published statistics.
+Python (standard library only, no pandas) for cleaning, star-schema modelling, DAX (year-on-year, shares, England benchmark), Power BI report design with a custom theme, and checking my numbers against the published statistics.
 
 ## Limits
 
 - One trust and 24 months. Independent-sector providers are excluded.
 - Waiting list size is a count of pathways, not unique patients.
-- The report lives in Power BI Web on a free licence, so it can't be published publicly. Screenshots are in `docs/screenshots/`.
+- The report lives in Power BI Web on a free licence, so it can't be published publicly. Screenshots are in `docs/screenshots/`, and an interactive web version built from the same data is at https://nhs-waiting-times-sherwood.vercel.app.

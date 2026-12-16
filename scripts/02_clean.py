@@ -32,6 +32,15 @@ def is_nhs(code):
     return len(code) == 3 and code[0] == "R"
 
 
+SMALL_WORDS = {"And": "and", "Of": "of", "For": "for", "Upon": "upon", "Nhs": "NHS"}
+
+
+def tidy_name(raw):
+    """Title-case an upper-case org name, keeping 'NHS', small words and apostrophes right."""
+    words = re.sub(r"'S\b", "'s", raw.title()).split(" ")
+    return " ".join(w if i == 0 and w != "Nhs" else SMALL_WORDS.get(w, w) for i, w in enumerate(words))
+
+
 def main():
     fact = collections.defaultdict(int)       # (month, prov, spec, band) -> pathways
     check_total = collections.defaultdict(int)  # (month, prov) -> 'Total' column on C_999 row
@@ -55,7 +64,7 @@ def main():
             if row[i_part] != "Part_2" or not is_nhs(row[i_prov]):
                 continue
             prov, spec = row[i_prov], row[i_spec]
-            prov_names[prov] = row[i_pname].title()
+            prov_names[prov] = tidy_name(row[i_pname])
             spec_names[spec] = row[i_sname]
             nums = lambda v: int(float(v)) if v.strip() else 0
             if spec == TOTAL_SPECIALTY:
