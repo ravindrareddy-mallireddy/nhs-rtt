@@ -4,6 +4,8 @@ A Power BI report on the hospital waiting list at my local trust, Sherwood Fores
 
 **Live interactive version:** https://nhs-waiting-times-sherwood.vercel.app (pick any of 141 trusts and compare it with England).
 
+**Tableau Public version:** https://public.tableau.com/views/NHSwaitingtimesSherwoodForestagainstEngland/NHSwaitingtimes
+
 ![Backlog page of the Power BI report](docs/screenshots/01_backlog.jpg)
 
 ## Question
