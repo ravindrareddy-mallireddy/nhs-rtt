@@ -15,8 +15,8 @@ Downloaded 2026-12-12 (see `data/raw/manifest.csv`). Where NHS England published
 - Specialty rows sum to each provider's C_999 total in all 3,567 provider-months (0 mismatches).
 
 ## Published-totals comparison and benchmark
-- Comparison against NHS England's published headline totals: done, see `published_comparison.md`. Shares match within 1 point; raw England counts do not (published figures include estimates for 7 non-reporting trusts and this model excludes independent providers).
-- NUH (RX1) is absent from Sep-Oct 2026, so the benchmark is England (NHS providers), not NUH.
+- Comparison against NHS England's published headline totals: done, see `published_comparison.md`. Shares match within 1 point; raw England counts do not (mostly because this model excludes independent providers, and also because published figures include estimates for 7 non-reporting trusts).
+- Nottingham University Hospitals (RX1) has no data for September and October 2026.
 - Some trust codes stop part-way through the 24 months, for example North Bristol (RVJ) after June 2026 and Sheffield Teaching Hospitals (RHQ) after June 2025. Some did not submit; others may have merged, which I have not checked trust by trust. This is another reason the England comparison uses shares, not counts.
 
 ## Output (`data/clean/`, committed)

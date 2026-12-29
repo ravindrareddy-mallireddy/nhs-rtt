@@ -102,4 +102,6 @@ dialog .close{position:absolute;top:8px;right:8px;font:inherit;padding:6px 12px;
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 .project.first{border-top:0;padding-top:40px}
 
+.answer{margin:0 0 14px;font-size:1.1rem;font-weight:700;color:var(--blue-dark);max-width:72ch}
+.hint.warn{color:#8a3b00;font-weight:600}
 .code-link{margin:0 0 20px;font-weight:600}

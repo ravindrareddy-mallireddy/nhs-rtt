@@ -1,6 +1,6 @@
 # Project plan and how I built it
 
-Portfolio project 1 of 3. Goal: a Power BI report on NHS waiting times for my local trust, Sherwood Forest Hospitals (RK5), compared with England.
+Goal: a Power BI report on NHS waiting times for my local trust, Sherwood Forest Hospitals (RK5), compared with England.
 
 ## Plan
 
@@ -20,7 +20,7 @@ Portfolio project 1 of 3. Goal: a Power BI report on NHS waiting times for my lo
 
 - **Python for cleaning, TMDL for the model.** Both are plain text, so the whole project is reviewable in Git.
 - **NHS trusts only.** Independent providers are dropped so the England benchmark compares like with like.
-- **England shown as shares, not counts.** Seven trusts did not submit in October 2026, so my England counts do not match the published totals. Shares do match within one point.
+- **England shown as shares, not counts.** My England counts do not match the published totals, mostly because independent providers are left out, and also because seven trusts did not submit in October 2026. Shares do match within one point.
 - **Power BI Web.** I built the report in Power BI Web on a free licence, loading one Excel workbook built by `scripts/05_make_excel.py`. A free licence cannot publish to the web, so screenshots are in `docs/screenshots/`. The Windows route with Power BI Desktop is in `docs/windows_setup.md`.
 - **Tested before designing.** I fixed the expected numbers first so the report could be checked against them.
 
@@ -36,5 +36,3 @@ The report shows the same figures on the Backlog page.
 ## Not done / next
 
 - The `.pbix` or `.pbip` report file is not in the repo because the report lives in Power BI Web. Rebuild steps are in `docs/windows_setup.md`.
-- Projects 2 (EPC home heating) and 3 (M1 freight) come later, in their own repos.
-- A personal website linking the three projects comes after that.

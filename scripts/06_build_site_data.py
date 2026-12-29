@@ -3,6 +3,7 @@
 Reads data/clean/ only. Per month: England totals (NHS providers), and for every trust that
 submitted data in the latest month its total, over-52-week and within-18-week counts.
 For the latest month it also keeps each trust's specialties, most over-52-week waits first.
+Trusts with no data in the latest month are listed by name with their last month of data.
 """
 import csv, collections, json, pathlib
 
@@ -52,7 +53,9 @@ for p in current:
     t["spec"] = [list(x) for x in sorted(spec, key=lambda x: -x[2])]  # stable: ties stay in specialty-code order
     trusts[p] = t
 
-data = {"nhs": {"months": months, "england": england, "trusts": trusts, "home": HOME}}
+nodata = sorted([providers[p], max(m for q, m in by_trust if q == p)] for p in {q for q, _ in by_trust} - set(current))
+
+data = {"nhs": {"months": months, "england": england, "trusts": trusts, "nodata": nodata, "home": HOME}}
 out = ROOT / "site" / "data.js"
 out.write_text("window.DATA=" + json.dumps(data, separators=(",", ":"), ensure_ascii=False) + ";\n")
 print(out, f"{out.stat().st_size / 1e3:.0f} KB", f"{len(trusts)} trusts", f"{len(months)} months")

@@ -1,6 +1,6 @@
 (() => {
   const D = window.DATA, N = D.nhs;
-  const BLUE = "#005eb8", ORANGE = "#c2540a", LIGHT = "#b9cde6";
+  const BLUE = "#005eb8", ORANGE = "#c2540a"; // England blue, chosen trust orange, as on the Tableau dashboard
   const NS = "http://www.w3.org/2000/svg";
   const $ = (s) => document.querySelector(s);
   const fmt = (n) => (n == null ? "n/a" : Math.round(n).toLocaleString("en-GB"));
@@ -62,19 +62,30 @@
     const o = h("option"); o.value = t.name; dl.appendChild(o);
   });
   const tin = $("#trust-input") || h("input");
+  const msg = (text) => { const e = $("#trust-msg"); if (e) { e.textContent = text; e.hidden = !text; } };
   if (hasN) tin.value = N.trusts[S.code].name;
   tin.addEventListener("focus", () => tin.select());
   tin.addEventListener("input", () => {
     const c = names[tin.value.trim().toLowerCase()];
+    if (c) msg("");
     if (c && c !== S.code) { S.code = c; renderNhs(); }
+  });
+  // say why nothing changed when the search has no October 2026 data
+  tin.addEventListener("change", () => {
+    const q = tin.value.trim().toLowerCase();
+    if (!q || names[q]) return msg("");
+    const hits = q.length < 4 ? [] : N.nodata.filter(([n]) => n.toLowerCase().includes(q));
+    msg(hits.length === 1
+      ? "No " + monthLabel(N.months[last], true) + " data for " + hits[0][0] + " (last month in this data: " + monthLabel(hits[0][1], true) + "). Still showing " + N.trusts[S.code].name + "."
+      : "No trust matches that name. Pick one from the list. Still showing " + N.trusts[S.code].name + ".");
   });
   tin.addEventListener("blur", () => { tin.value = N.trusts[S.code].name; });
   document.querySelectorAll('input[name="metric"]').forEach((r) => r.addEventListener("change", () => { S.metric = r.value; renderNhs(); }));
 
   const METRIC = {
     o52: { title: "Share of waiting list over 52 weeks", fmt: (v) => pct(v, 2), share: true },
-    w18: { title: "Share waiting under 18 weeks", fmt: (v) => pct(v, 1), share: true },
-    tot: { title: "People on the waiting list", fmt: fmt, share: false },
+    w18: { title: "Share waiting within 18 weeks", fmt: (v) => pct(v, 1), share: true },
+    tot: { title: "Pathways on the waiting list", fmt: fmt, share: false },
   };
 
   function renderNhs() {
@@ -82,11 +93,20 @@
     const tr = t.tot[last], o = t.o52[last], w = t.w18[last];
     const eo = N.england.o52[last] / N.england.tot[last], ew = N.england.w18[last] / N.england.tot[last];
     const gap = o / tr - eo;
+    const tr0 = t.tot[last - 12], o0 = t.o52[last - 12];
+    const way = (a, b) => (b > a ? "up" : "down");
+    $("#answer").textContent = tr0 == null ? "" : (() => {
+      const ch = tr / tr0 - 1;
+      const list = ch === 0 ? "the list is unchanged" : "the list is " + way(tr0, tr) + " " + pct(Math.abs(ch)) + " on a year";
+      const long = o === o0 ? "waits over 52 weeks are unchanged at " + fmt(o) : "waits over 52 weeks are " + way(o0, o) + " from " + fmt(o0) + " to " + fmt(o);
+      const but = ch !== 0 && o !== o0 && (ch < 0) === (o > o0) ? ", but " : " and ";
+      return t.name.replace(/,? (Hospitals )?NHS.*$/, "") + ", " + monthLabel(N.months[last], true) + ": " + list + but + long + ".";
+    })();
     const tiles = $("#nhs-tiles"); tiles.replaceChildren();
     [
-      ["People waiting, " + monthLabel(N.months[last], true), fmt(tr), "12 months earlier: " + fmt(t.tot[last - 12])],
-      ["Over 52 weeks", pct(o / tr, 2), fmt(o) + " people; England " + pct(eo, 2)],
-      ["Waiting under 18 weeks", pct(w / tr), "England " + pct(ew) + " (standard: 92%)"],
+      ["Waiting list, " + monthLabel(N.months[last], true), fmt(tr), "12 months earlier: " + fmt(tr0)],
+      ["Over 52 weeks", pct(o / tr, 2), fmt(o) + " pathways (12 months earlier: " + fmt(o0) + "); England " + pct(eo, 2)],
+      ["Waiting within 18 weeks", pct(w / tr), "England " + pct(ew) + " (standard: 92%)"],
       ["Gap to England, over 52 weeks", (gap >= 0 ? "+" : "") + (gap * 100).toFixed(2) + " pts", gap > 0 ? "Worse than England" : gap < 0 ? "Better than England" : "Same as England"],
     ].forEach(([k, v, d]) => {
       const x = h("div", { class: "tile" });
@@ -96,8 +116,8 @@
 
     const series = [];
     const own = t[S.metric];
-    series.push({ name: t.name, color: BLUE, vals: m.share ? own.map((v, i) => (v == null ? null : v / t.tot[i])) : own });
-    if (m.share) series.push({ name: "England", color: ORANGE, vals: engShare(S.metric) });
+    series.push({ name: t.name, color: ORANGE, vals: m.share ? own.map((v, i) => (v == null ? null : v / t.tot[i])) : own });
+    if (m.share) series.push({ name: "England", color: BLUE, vals: engShare(S.metric) });
     $("#line-title").textContent = m.title;
     $("#line-sub").textContent = m.share ? t.name + " compared with England (England is a share of submitted data)" : t.name + ": England is left out because its count is not comparable (see note below)";
     const lg = $("#line-legend"); lg.replaceChildren();
@@ -190,13 +210,14 @@
   }
 
   function specBars(t) {
-    const rows = t.spec.filter((s) => s[1] > 0).slice(0, 8);
-    $("#spec-sub").textContent = "Top 8 specialties at " + t.name.replace(/ NHS.*$/, "") + " by people waiting over 52 weeks, " + monthLabel(N.months[last], true);
+    const rows = t.spec.filter((s) => s[2] > 0).slice(0, 8);
+    $("#spec-sub").textContent = "Waits over 52 weeks at " + t.name.replace(/ NHS.*$/, "") + " (up to 8 specialties), " + monthLabel(N.months[last], true);
     const max = Math.max(1, ...rows.map((r) => r[2]));
     hbar($("#spec-chart"), rows.map((r) => ({
       name: r[0], value: r[2], label: fmt(r[2]),
       tip: [r[0], [["Waiting over 52 weeks", fmt(r[2])], ["On the list", fmt(r[1])], ["Share over 52 weeks", pct(r[1] ? r[2] / r[1] : 0, 1)]]],
     })), max);
+    if (!rows.length) $("#spec-chart").appendChild(h("p", { class: "psub" }, "No waits over 52 weeks."));
   }
 
   /* ---------- screenshots lightbox ---------- */

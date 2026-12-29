@@ -6,13 +6,20 @@ A Power BI report on the hospital waiting list at my local trust, Sherwood Fores
 
 **Tableau Public version:** https://public.tableau.com/views/NHSwaitingtimesSherwoodForestagainstEngland/NHSwaitingtimes
 
+## Tableau dashboard
+One page built from `data/clean/`: October 2026 headlines, the 24-month share over 52 weeks against England, long waits by specialty and the list by time waited. It opens on Sherwood Forest, has a phone layout, and offers the 141 trusts with October 2026 data.
+
+## Power BI report
+
 ![Backlog page of the Power BI report](docs/screenshots/01_backlog.jpg)
 
 ## Question
-How big is the waiting list at Sherwood Forest, how long are people waiting, and how does that compare with England?
+How big is the waiting list at Sherwood Forest, how long are the waits, and how does that compare with England?
+
+**Answer (October 2026):** the list is down 9.7% on a year, but waits over 52 weeks are up from 315 to 522.
 
 ## Data
-NHS England Referral to Treatment (RTT) waiting times, monthly "Full CSV data file" extracts, November 2024 to October 2026 (24 months). I use incomplete pathways, which is the waiting list. Source: [NHS England RTT statistics](https://www.england.nhs.uk/statistics/statistical-work-areas/rtt-waiting-times/).
+NHS England Referral to Treatment (RTT) waiting times, monthly "Full CSV data file" extracts, November 2024 to October 2026 (24 months). I use incomplete pathways, which is the waiting list. A pathway is one wait for treatment, so a person waiting for two treatments is counted twice. Source: [NHS England RTT statistics](https://www.england.nhs.uk/statistics/statistical-work-areas/rtt-waiting-times/).
 
 ## Method
 1. **Clean (Python):** keep NHS trusts only, sum across commissioners, group the weekly columns into 0-18, 18-52 and 52+ week bands, and check that specialty rows add up to each trust's total (0 mismatches in 3,567 trust-months).
@@ -25,18 +32,17 @@ NHS England Referral to Treatment (RTT) waiting times, monthly "Full CSV data fi
 
 | | Sherwood Forest | England (NHS trusts) |
 |---|---:|---:|
-| Waiting list | 32,724 | 6,586,628 |
+| Waiting list (pathways) | 32,724 | 6,586,628 |
 | Change on October 2025 | -9.7% | not comparable (see limits) |
 | Waiting over 52 weeks | 522 (1.6%) | 111,375 (1.7%) |
-| Waiting under 18 weeks | 64.7% | 64.9% |
+| Waiting within 18 weeks | 64.7% | 64.9% |
 
 - Sherwood Forest's share waiting over a year fell from 2.1% in November 2024 to 0.8% in November 2025, then rose back to 1.6%. England followed a similar path, from 3.1% down to 1.4% in March 2026 and back up to 1.7%.
 - Both are still far from the 92% within-18-weeks standard.
-- At Sherwood Forest, gynaecology (93), general surgery (92) and oral surgery (75) have the most people waiting over 52 weeks.
+- At Sherwood Forest, gynaecology (93), general surgery (92) and oral surgery (75) have the most waits over 52 weeks.
 
 ## Limits
-- **Compare shares, not counts, for England.** Seven trusts did not submit data for October 2026. NHS England's published total (about 7.4 million) includes estimates for them; mine does not. The England shares still line up within one percentage point. Details: [published comparison](docs/published_comparison.md).
-- Independent-sector providers are excluded, so the England benchmark is NHS trusts only.
+- **Compare shares, not counts, for England.** My England total is 6.59 million against about 7.4 million published. Most of the gap is that my model leaves out independent providers (about 0.52 million). NHS England also adds estimates for seven trusts that did not submit (about 0.32 million). The England shares are within one percentage point. Details: [published comparison](docs/published_comparison.md).
 - The waiting list counts pathways, not unique patients.
 - The report was built in Power BI Web on a free licence, which cannot publish publicly, so the report is shown as [screenshots](docs/screenshots/) and the interactive web page above.
 
@@ -49,3 +55,6 @@ NHS England Referral to Treatment (RTT) waiting times, monthly "Full CSV data fi
 - `powerbi/`: semantic model (TMDL) and report theme
 - `site/`: the web page. Plain HTML, CSS and JavaScript with SVG charts, no build step. Run `python3 -m http.server` inside `site/` to view it locally
 - [Windows setup](docs/windows_setup.md): rebuilding the report in Power BI Desktop
+
+## Licence
+Data: NHS England RTT waiting times statistics. Contains public sector information licensed under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/).

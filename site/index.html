@@ -12,7 +12,7 @@
 <meta property="og:description" content="24 months of NHS referral-to-treatment data, November 2024 to October 2026. Pick any of 141 trusts and compare it with England.">
 <meta property="og:url" content="https://nhs-waiting-times-sherwood.vercel.app/">
 <meta property="og:image" content="https://nhs-waiting-times-sherwood.vercel.app/assets/01_backlog.jpg">
-<meta property="og:image:alt" content="Backlog page of the Power BI report: 32,724 people waiting at Sherwood Forest in October 2026">
+<meta property="og:image:alt" content="Backlog page of the Power BI report: 32,724 pathways waiting at Sherwood Forest in October 2026">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23005eb8'/%3E%3Cpath d='M7 24V14M13 24V9M19 24V16M25 24V20' stroke='%23fff' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="style.css">
@@ -24,7 +24,8 @@
 <section class="project wrap first" id="nhs" aria-labelledby="nhs-h">
   <div class="p-head">
     <h1 id="nhs-h">NHS waiting times: Sherwood Forest Hospitals vs England</h1>
-    <p class="lede">The question: how long are patients waiting at Sherwood Forest Hospitals NHS Foundation Trust, and how does that compare with England? The data is NHS England's monthly referral-to-treatment (RTT) files, November 2024 to October 2026. Pick any trust to compare it with England.</p>
+    <p class="lede">How long are waits at Sherwood Forest Hospitals NHS Foundation Trust, and how does that compare with England? The data is NHS England's monthly referral-to-treatment (RTT) files, November 2024 to October 2026. Pick any trust to compare it with England. The figures count pathways (waits for treatment), so someone waiting for two treatments counts twice.</p>
+    <p class="answer" id="answer" aria-live="polite"></p>
     <p class="code-link"><a href="https://github.com/ravindrareddy-mallireddy/nhs-rtt">Code, Power BI model and write-up on GitHub</a> · <a href="https://public.tableau.com/views/NHSwaitingtimesSherwoodForestagainstEngland/NHSwaitingtimes">Tableau Public dashboard</a></p>
   </div>
 
@@ -36,10 +37,11 @@
     <fieldset class="seg" aria-label="Measure">
       <legend class="sr">Measure</legend>
       <label><input type="radio" name="metric" value="o52" checked><span>Waiting over 52 weeks</span></label>
-      <label><input type="radio" name="metric" value="w18"><span>Waiting under 18 weeks</span></label>
-      <label><input type="radio" name="metric" value="tot"><span>People waiting</span></label>
+      <label><input type="radio" name="metric" value="w18"><span>Waiting within 18 weeks</span></label>
+      <label><input type="radio" name="metric" value="tot"><span>Waiting list</span></label>
     </fieldset>
     <p class="hint" id="trust-hint">Type to search the 141 NHS trusts that submitted data for October 2026. Starts on Sherwood Forest (RK5).</p>
+    <p class="hint warn" id="trust-msg" role="status" hidden></p>
   </div>
 
   <div class="tiles" id="nhs-tiles" aria-live="polite"></div>
@@ -59,7 +61,7 @@
 
   <aside class="note">
     <h2>Compare shares, not counts</h2>
-    <p>My England total for October 2026 is 6.59 million waiting. NHS England publishes about 7.4 million, because its figure includes estimates for seven trusts that did not submit data and mine uses submitted data only. The England <em>shares</em> do line up: 1.69% over 52 weeks in my model against about 1.6% published. So the England line here is always a share of the list, never a count, and Sherwood Forest's own figures are unaffected.</p>
+    <p>My England total for October 2026 is 6.59 million pathways, against about 7.4 million published by NHS England. Most of the gap is that my model leaves out independent providers (about 0.52 million). NHS England also adds estimates for seven trusts that did not submit data (about 0.32 million). The England <em>shares</em> are close: 1.69% over 52 weeks in my model against about 1.6% published. So the England line here is always a share of the list, never a count.</p>
   </aside>
 
   <div class="shots">
@@ -67,13 +69,13 @@
     <div class="shot-row" id="shots-nhs">
       <button class="shot" data-src="assets/01_backlog.jpg" data-alt="Power BI Backlog page for Sherwood Forest, October 2026: 32,724 waiting, down 9.7% on last year, 1.6% over 52 weeks against 1.7% for England, and a bar chart of waits by band"><img src="assets/01_backlog.jpg" alt="Power BI Backlog page for Sherwood Forest, October 2026: 32,724 waiting, down 9.7% on last year, 1.6% over 52 weeks against 1.7% for England, and a bar chart of waits by band" loading="lazy"><span>Backlog</span></button>
       <button class="shot" data-src="assets/02_trend.jpg" data-alt="Power BI Trend page: monthly share of the waiting list over 52 weeks, Sherwood Forest below England in every month from November 2024 to October 2026"><img src="assets/02_trend.jpg" alt="Power BI Trend page: monthly share of the waiting list over 52 weeks, Sherwood Forest below England in every month from November 2024 to October 2026" loading="lazy"><span>Trend</span></button>
-      <button class="shot" data-src="assets/03_specialty.jpg" data-alt="Power BI Specialty page: people waiting over 52 weeks at Sherwood Forest by specialty, led by gynaecology, general surgery and oral surgery"><img src="assets/03_specialty.jpg" alt="Power BI Specialty page: people waiting over 52 weeks at Sherwood Forest by specialty, led by gynaecology, general surgery and oral surgery" loading="lazy"><span>Specialty</span></button>
+      <button class="shot" data-src="assets/03_specialty.jpg" data-alt="Power BI Specialty page: waits over 52 weeks at Sherwood Forest by specialty, led by gynaecology, general surgery and oral surgery"><img src="assets/03_specialty.jpg" alt="Power BI Specialty page: waits over 52 weeks at Sherwood Forest by specialty, led by gynaecology, general surgery and oral surgery" loading="lazy"><span>Specialty</span></button>
     </div>
   </div>
 </section>
 </main>
 <footer class="foot"><div class="wrap">
-  <p>Built by Ravindra Reddy Mallireddy. Data: <a href="https://www.england.nhs.uk/statistics/statistical-work-areas/rtt-waiting-times/">NHS England RTT waiting times statistics</a>, incomplete pathways, NHS trusts only. The page shows aggregated counts only, no patient-level data. <a href="https://github.com/ravindrareddy-mallireddy/nhs-rtt">Source code on GitHub</a>.</p>
+  <p>Built by Ravindra Reddy Mallireddy. Data: <a href="https://www.england.nhs.uk/statistics/statistical-work-areas/rtt-waiting-times/">NHS England RTT waiting times statistics</a>, incomplete pathways, NHS trusts only. Contains public sector information licensed under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a>. The page shows aggregated counts only, no patient-level data. <a href="https://github.com/ravindrareddy-mallireddy/nhs-rtt">Source code on GitHub</a>.</p>
 </div></footer>
 
 <div class="tooltip" id="tip" role="status" hidden></div>
